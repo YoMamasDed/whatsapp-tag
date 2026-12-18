@@ -1,7 +1,19 @@
 {
-  "name": "shared-board",
+  "name": "whatsapp-tag",
   "main": "worker.js",
   "compatibility_date": "2026-01-01",
-  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB" }]
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "whatsapp-tag-db",
+      "database_id": "a907ac5c-c9e9-4c1b-9021-b6ef73198f60"
+    }
+  ]
 }
