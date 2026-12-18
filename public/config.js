@@ -9,5 +9,5 @@
  *     (senza barra finale). Dopo il salvataggio fai commit: GitHub Pages si aggiorna da solo.
  */
 window.WA_CONFIG = {
-  apiBase: '',
+  apiBase: 'https://whatsapp-tag.robloxhunter70.workers.dev',
 }
