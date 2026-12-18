@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111b21">
+  <title>WhatsApp · chat con @tag</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2325d366'/%3E%3Cpath d='M32 13c-10.5 0-19 8.5-19 19 0 3.6 1 7 2.8 9.9L13 52l10.4-2.7A19 19 0 1 0 32 13z' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="32" fill="#25d366"/>
+      <path d="M32 13c-10.5 0-19 8.5-19 19 0 3.6 1 7 2.8 9.9L13 52l10.4-2.7A19 19 0 1 0 32 13z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M25 24c-.8 0-1.6.3-2.1 1-1.2 1.5-1.8 3.3-1 5.6 1 3.2 3 6 5.7 8.3 2.6 2.2 5.6 3.6 8.8 4 2.2.3 4.1-.2 5.6-1.6.7-.6.9-1.4.9-2.2 0-.6-.3-1.1-.8-1.4l-4.2-2.2c-.6-.3-1.3-.2-1.8.3l-1.4 1.5c-.4.4-.9.5-1.4.3-1.6-.7-3-1.7-4.2-3-1.2-1.2-2.2-2.7-2.9-4.3-.2-.5-.1-1 .3-1.4l1.5-1.4c.5-.5.6-1.2.3-1.8l-2.2-4.2c-.3-.5-.8-.8-1.4-.8z" fill="#fff"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="18.5" r="2"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm3.5-9a1.5 1.5 0 1 0-1.5-1.5 1.5 1.5 0 0 0 1.5 1.5zm-7 0A1.5 1.5 0 1 0 7 9.5 1.5 1.5 0 0 0 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M16.5 6v11.5a4.5 4.5 0 0 1-9 0V5a3 3 0 0 1 6 0v10.5a1.5 1.5 0 0 1-3 0V6H9v9.5a3 3 0 0 0 6 0V5a4.5 4.5 0 0 0-9 0v12.5a6 6 0 0 0 12 0V6z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+    <symbol id="i-done-all" viewBox="0 0 24 24"><path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.36 11.36 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.58 1 1 0 0 1-.25 1.01z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8A9 9 0 0 0 12 3z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M6.76 4.84 4.96 3.05 3.55 4.46l1.79 1.79zM1 10.5h3v2H1zM11 .55h2V3.5h-2zm8.04 2.5 1.41-1.41-1.8-1.79-1.41 1.41zM19.24 19.16l1.79 1.8 1.41-1.42-1.79-1.79zM20 10.5h3v2h-3zm-8-5a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm-1 13.95h2v2.95h-2zm-6.21-1.5 1.41 1.41 1.79-1.8-1.41-1.41z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9zm3 12a2 2 0 1 1 2-2 2 2 0 0 1-2 2z"/></symbol>
+  </svg>
+
+  <!-- ============ AUTH ============ -->
+  <section id="auth" class="auth" hidden>
+    <div class="auth-bg" aria-hidden="true"></div>
+    <div class="auth-wrap">
+      <header class="auth-brand">
+        <svg class="auth-logo"><use href="#i-logo"/></svg>
+        <div>
+          <h1>WhatsApp</h1>
+          <p>Messaggistica semplice e privata. Senza numero di telefono: bastano i <b>@tag</b>.</p>
+        </div>
+      </header>
+
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Accedi</button>
+          <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Crea account</button>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <label class="field">
+            <span>Il tuo @tag</span>
+            <div class="input-wrap">
+              <span class="input-prefix">@</span>
+              <input id="login-tag" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="iltuotag" maxlength="21" required>
+            </div>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="input-wrap">
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" maxlength="100" required>
+            </div>
+          </label>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Accedi</button>
+          <p class="auth-switch">Non hai un account? <button type="button" class="link" data-goto="register">Creane uno in 5 secondi</button></p>
+        </form>
+
+        <form id="register-form" class="auth-form" hidden novalidate>
+          <label class="field">
+            <span>Il tuo @tag univoco</span>
+            <div class="input-wrap">
+              <span class="input-prefix">@</span>
+              <input id="reg-tag" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nome.originale" maxlength="20" required>
+            </div>
+            <small class="hint">3–20 caratteri: lettere minuscole, numeri, punto, underscore. Sarà il tuo indirizzo: nessuno potrà averne uno uguale.</small>
+          </label>
+          <label class="field">
+            <span>Nome</span>
+            <div class="input-wrap">
+              <input id="reg-name" type="text" autocomplete="name" placeholder="Come vuoi apparire" maxlength="40" required>
+            </div>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="input-wrap">
+              <input id="reg-password" type="password" autocomplete="new-password" placeholder="Almeno 4 caratteri" maxlength="100" required>
+            </div>
+          </label>
+          <p class="form-error" id="reg-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block" id="reg-submit">Crea il mio account</button>
+          <p class="auth-switch">Hai già un @tag? <button type="button" class="link" data-goto="login">Accedi</button></p>
+        </form>
+      </div>
+      <p class="backend-hint" id="backend-hint" hidden></p>
+      <p class="auth-foot">Nessun numero, nessun SMS, nessuna verifica: bastano un @tag e una password.</p>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Chat">
+      <header class="side-head">
+        <button type="button" class="me-btn" id="me-btn" title="Profilo">
+          <span class="avatar avatar-40" id="me-avatar"></span>
+        </button>
+        <div class="side-actions">
+          <button type="button" class="icon-btn" id="new-chat-btn" title="Nuova chat (cerca per @tag)" aria-label="Nuova chat"><svg><use href="#i-edit"/></svg></button>
+          <button type="button" class="icon-btn" id="new-group-btn" title="Nuovo gruppo" aria-label="Nuovo gruppo"><svg><use href="#i-group"/></svg></button>
+          <button type="button" class="icon-btn" id="main-menu-btn" title="Menu" aria-label="Menu" aria-haspopup="true"><svg><use href="#i-more"/></svg></button>
+        </div>
+        <div id="main-menu" class="menu" hidden>
+          <button type="button" class="menu-item" data-menu="profile">Profilo</button>
+          <button type="button" class="menu-item" data-menu="group">Nuovo gruppo</button>
+          <button type="button" class="menu-item" data-menu="theme"><span id="menu-theme-ico" style="display:inline-flex;width:18px;height:18px"></span><span id="menu-theme-label">Tema chiaro</span></button>
+          <button type="button" class="menu-item danger" data-menu="logout">Esci</button>
+        </div>
+      </header>
+
+      <div class="Search-box">
+        <label class="search" for="search-input">
+          <svg class="search-ico"><use href="#i-search"/></svg>
+          <input id="search-input" type="search" placeholder="Cerca una chat o un @tag" autocomplete="off" spellcheck="false" aria-label="Cerca chat">
+        </label>
+      </div>
+
+      <div id="connection-banner" class="conn-banner" hidden>
+        <span class="spinner" aria-hidden="true"></span> Connessione al server… i messaggi verranno sincronizzati automaticamente.
+      </div>
+
+      <ul id="chat-list" class="chat-list" aria-label="Elenco chat"></ul>
+
+      <div id="chat-list-empty" class="list-empty" hidden>
+        <p class="list-empty-title" id="empty-title">Nessuna conversazione</p>
+        <p id="empty-text">Cerca una persona tramite il suo @tag per iniziare.</p>
+        <button type="button" class="btn btn-primary" id="empty-action" data-action="new-chat">Nuova chat</button>
+      </div>
+    </aside>
+
+    <main id="chat" class="chat" aria-label="Conversazione">
+      <!-- Welcome -->
+      <section id="welcome" class="welcome">
+        <svg class="welcome-logo"><use href="#i-logo"/></svg>
+        <h2>WhatsApp Web</h2>
+        <p class="welcome-lead">Invia e ricevi messaggi in tempo reale. Qui l'identità è un <b>@tag univoco</b>: nessun numero, nessuna verifica.</p>
+        <ul class="welcome-points">
+          <li><b>Un @tag a persona.</b> Scegli il tuo e cercalo per iniziare una chat.</li>
+          <li><b>Chat 1:1 e gruppi.</b> Messaggi, foto, emoji, risposte e reazioni.</li>
+          <li><b>Spunte di consegna e lettura.</b> Come nella chat che conosci.</li>
+        </ul>
+        <div class="welcome-cta">
+          <button type="button" class="btn btn-primary" data-action="new-chat"><svg><use href="#i-edit"/></svg> Nuova chat</button>
+          <button type="button" class="btn btn-ghost" data-action="new-group"><svg><use href="#i-group"/></svg> Nuovo gruppo</button>
+        </div>
+      </section>
+
+      <!-- Conversation -->
+      <section id="conversation" class="conversation" hidden>
+        <header class="chat-head" id="chat-head">
+          <button type="button" class="icon-btn back-btn" id="back-btn" aria-label="Torna alle chat"><svg><use href="#i-back"/></svg></button>
+          <button type="button" class="chat-peer" id="chat-peer" title="Info chat">
+            <span class="avatar-wrap" id="chat-avatar-wrap"><span class="avatar avatar-40" id="chat-avatar"></span><span class="online-dot"></span></span>
+            <span class="chat-peer-text">
+              <span class="chat-name" id="chat-name">—</span>
+              <span class="chat-sub" id="chat-sub"></span>
+            </span>
+          </button>
+          <div class="chat-head-actions">
+            <button type="button" class="icon-btn" data-call="video" title="Videochiamata" aria-label="Videochiamata"><svg><use href="#i-video"/></svg></button>
+            <button type="button" class="icon-btn" data-call="voice" title="Chiamata vocale" aria-label="Chiamata vocale"><svg><use href="#i-phone"/></svg></button>
+          </div>
+        </header>
+
+        <div id="messages" class="messages" tabindex="-1">
+          <div class="msgs-inner" id="msgs-inner"></div>
+        </div>
+
+        <button type="button" id="scroll-bottom" class="scroll-bottom" hidden aria-label="Vai ai messaggi più recenti">
+          <svg><use href="#i-chevron"/></svg>
+          <span id="scroll-bottom-badge" class="scroll-bottom-badge" hidden></span>
+        </button>
+
+        <footer class="composer">
+          <div id="reply-bar" class="reply-bar" hidden>
+            <span class="reply-line"></span>
+            <div class="reply-text">
+              <span class="reply-name" id="reply-name"></span>
+              <span class="reply-snippet" id="reply-snippet"></span>
+            </div>
+            <button type="button" class="icon-btn" id="reply-close" aria-label="Annulla risposta"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <div id="pending-image" class="pending-image" hidden>
+            <img id="pending-image-preview" alt="Anteprima immagine da inviare">
+            <div class="pending-image-info">
+              <b>Immagine pronta</b>
+              <span>Aggiungi una didascalia oppure inviala così.</span>
+            </div>
+            <button type="button" class="icon-btn" id="pending-image-remove" aria-label="Rimuovi immagine"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <div class="composer-row">
+            <button type="button" class="icon-btn composer-btn" id="emoji-btn" title="Emoji" aria-label="Emoji" aria-expanded="false"><svg><use href="#i-smile"/></svg></button>
+            <button type="button" class="icon-btn composer-btn" id="attach-btn" title="Allega immagine" aria-label="Allega immagine"><svg><use href="#i-clip"/></svg></button>
+            <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            <div class="input-pill">
+              <textarea id="message-input" rows="1" placeholder="Scrivi un messaggio" maxlength="4000" aria-label="Scrivi un messaggio"></textarea>
+            </div>
+            <button type="button" class="send-btn" id="send-btn" aria-label="Invia messaggio"><svg><use href="#i-mic"/></svg></button>
+          </div>
+          <div id="emoji-panel" class="emoji-panel" hidden aria-label="Emoji"></div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="lightbox" class="lightbox" hidden><img id="lightbox-img" alt="Immagine a schermo intero"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <noscript><p style="padding:24px;color:#fff">Questa app richiede JavaScript.</p></noscript>
+  <script src="./config.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

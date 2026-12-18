@@ -1,0 +1,9 @@
+{
+  "template": {
+    "slug": "shared-board",
+    "title": "Open Floor",
+    "kind": "Shared feedback board with Worker API and D1",
+    "description": "Choose for shared forms, idea boards or lightweight voting apps. Vanilla UI, JSON routes and a D1 table initialized automatically. Everyone can post and vote, no accounts."
+  },
+  "workspace": { "runtime": "worker" }
+}

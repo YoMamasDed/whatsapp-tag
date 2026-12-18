@@ -1,0 +1,203 @@
+name: Pubblica su GitHub Pages (e backend Cloudflare)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  WORKER_NAME: whatsapp-tag
+  DB_NAME: whatsapp-tag-db
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # ------------------------------------------------------------------
+      # 1) Prende l'app dal repository: o dalla cartella public/ (se hai
+      #    caricato i file scompattati) oppure dallo ZIP scaricato da Freecode.
+      # ------------------------------------------------------------------
+      - name: 1) Prepara il sito
+        id: extract
+        run: |
+          set -euo pipefail
+          rm -rf _src dist _worker deploy.log
+          mkdir -p dist _worker/public
+
+          if [ -f public/index.html ]; then
+            echo "Trovata la cartella public/ nel repository."
+            cp -r public/. dist/
+            cp -r public/. _worker/public/
+            [ -f worker.js ] && cp worker.js _worker/worker.js
+          else
+            ZIP="$(ls -1 *.zip 2>/dev/null | head -n1 || true)"
+            if [ -z "$ZIP" ]; then
+              echo "::error::Nel repository manca sia public/index.html sia lo ZIP del progetto (il file .zip scaricato da Freecode)."
+              ls -la
+              exit 1
+            fi
+            echo "Estraggo $ZIP ..."
+            mkdir -p _src
+            if ! unzip -q "$ZIP" -d _src; then
+              echo "::error::Il file $ZIP non è uno ZIP valido. Scarica di nuovo il progetto da Freecode (Download source) e caricalo nel repository."
+              exit 1
+            fi
+            INDEX="$(find _src -type f -path '*/public/index.html' | head -n1 || true)"
+            [ -z "$INDEX" ] && INDEX="$(find _src -type f -name index.html | head -n1 || true)"
+            if [ -z "$INDEX" ]; then
+              echo "::error::Nello ZIP non ho trovato index.html."
+              find _src -maxdepth 4 | head -60
+              exit 1
+            fi
+            PUB="$(dirname "$INDEX")"
+            echo "Frontend trovato in: $PUB"
+            cp -r "$PUB"/. dist/
+            cp -r "$PUB"/. _worker/public/
+            W="$(find _src -type f -name worker.js | head -n1 || true)"
+            [ -n "$W" ] && cp "$W" _worker/worker.js
+            rm -rf _src
+          fi
+
+          echo "File del sito:"; find dist -maxdepth 1 -type f | sort
+          if [ -f _worker/worker.js ]; then
+            echo "has_worker=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_worker=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::worker.js non trovato: il backend Cloudflare non verrà pubblicato."
+          fi
+
+      # ------------------------------------------------------------------
+      # 2) Backend su Cloudflare Workers + database D1.
+      #    Parte solo se nei secret del repository esistono
+      #    CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID.
+      # ------------------------------------------------------------------
+      - name: 2) Backend Cloudflare (Worker + D1)
+        id: backend
+        continue-on-error: true
+        if: steps.extract.outputs.has_worker == 'true' && env.CF_TOKEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CI: 'true'
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          cd _worker
+          npm i --no-save --no-audit --no-fund wrangler@4 >/dev/null 2>&1
+          WRANGLER="npx wrangler"
+
+          DB_ID="$($WRANGLER d1 list --json | DB_NAME="$DB_NAME" node -e '
+            let s = ""; process.stdin.on("data", d => s += d).on("end", () => {
+              try {
+                const a = JSON.parse(s.slice(s.indexOf("[")));
+                const db = a.find(x => x.name === process.env.DB_NAME);
+                console.log(db ? (db.uuid || db.database_id || "") : "");
+              } catch (e) { console.log(""); }
+            });')"
+
+          if [ -z "$DB_ID" ]; then
+            echo "Database D1 \"$DB_NAME\" non trovato: lo creo."
+            $WRANGLER d1 create "$DB_NAME" --location weur
+            DB_ID="$($WRANGLER d1 list --json | DB_NAME="$DB_NAME" node -e '
+              let s = ""; process.stdin.on("data", d => s += d).on("end", () => {
+                try {
+                  const a = JSON.parse(s.slice(s.indexOf("[")));
+                  const db = a.find(x => x.name === process.env.DB_NAME);
+                  console.log(db ? (db.uuid || db.database_id || "") : "");
+                } catch (e) { console.log(""); }
+              });')"
+          fi
+          if [ -z "$DB_ID" ]; then
+            echo "::error::Non riesco a creare/trovare il database D1. Controlla che il token Cloudflare abbia i permessi Account → Cloudflare D1 → Modifica."
+            exit 1
+          fi
+          echo "Database D1: $DB_ID"
+
+          cat > wrangler.jsonc <<EOF
+          {
+            "name": "$WORKER_NAME",
+            "main": "worker.js",
+            "compatibility_date": "2026-01-01",
+            "workers_dev": true,
+            "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+            "d1_databases": [
+              { "binding": "DB", "database_name": "$DB_NAME", "database_id": "$DB_ID" }
+            ]
+          }
+          EOF
+
+          $WRANGLER deploy 2>&1 | tee ../deploy.log
+          URL="$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' ../deploy.log | head -n1 || true)"
+          echo "worker_url=$URL" >> "$GITHUB_OUTPUT"
+          echo "Backend pubblicato: ${URL:-URL non rilevato}"
+
+      # ------------------------------------------------------------------
+      # 3) Collega il frontend al backend: usa la variabile API_BASE se
+      #    impostata, altrimenti l'URL del Worker appena pubblicato.
+      # ------------------------------------------------------------------
+      - name: 3) Collega il frontend al backend
+        env:
+          VAR_BASE: ${{ vars.API_BASE }}
+          DETECTED: ${{ steps.backend.outputs.worker_url }}
+        run: |
+          set -euo pipefail
+          BASE="${VAR_BASE:-$DETECTED}"
+          BASE="${BASE%/}"
+          if [ -n "$BASE" ]; then
+            sed -i "s|apiBase: ''|apiBase: '$BASE'|" dist/config.js
+            echo "apiBase impostato su $BASE"
+            grep -n "apiBase:" dist/config.js | head -n 1
+          else
+            echo "::notice::Nessun backend collegato: il sito viene pubblicato comunque e mostra le istruzioni per collegarlo."
+          fi
+
+      - name: 4) Configura GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 5) Carica il sito
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: 6) Pubblica su GitHub Pages
+        id: pages
+        uses: actions/deploy-pages@v4
+
+      - name: Riepilogo
+        if: always()
+        run: |
+          {
+            echo "## Risultato della pubblicazione"
+            echo ""
+            echo "- Sito GitHub Pages: ${{ steps.pages.outputs.page_url }}"
+            if [ -n "${{ steps.backend.outputs.worker_url }}" ]; then
+              echo "- Backend Cloudflare: ${{ steps.backend.outputs.worker_url }}"
+            elif [ "${{ steps.backend.outcome }}" = "skipped" ]; then
+              echo "- Backend Cloudflare: **non pubblicato** (mancano i secret CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID). Il sito si apre ma mostra l'avviso giallo: aggiungi i due secret in Settings → Secrets and variables → Actions e rilancia il workflow."
+            else
+              echo "- Backend Cloudflare: **pubblicazione non riuscita**. Apri il passaggio \"2) Backend Cloudflare (Worker + D1)\" qui sopra per leggere l'errore (di solito è un permesso mancante nel token)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
